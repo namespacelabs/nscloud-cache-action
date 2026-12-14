@@ -41,17 +41,16 @@ async function run() {
   const githubToken = core.getInput(Input_GithubToken) || undefined;
   const systemBinary =
     (core.getInput(Input_SpacectlSystemBinary) as
-      | 'prefer'
-      | 'require'
-      | 'ignore') || undefined;
+      'prefer' | 'require' | 'ignore') || undefined;
 
-  await installSpacectl({
+  const install = await installSpacectl({
     version: versionSpec,
     githubToken: githubToken,
-    systemBinary: systemBinary
+    systemBinary: systemBinary,
+    addToPath: false
   });
 
-  await mount();
+  await mount(install.binPath);
 }
 
 function verifyCacheVolume(): void {
@@ -85,9 +84,9 @@ Are you running in a container? Check out https://namespace.so/docs/reference/gi
   );
 }
 
-async function mount() {
+async function mount(binPath: string) {
   const mountOptions = action.parseMountInputs();
-  const mount = await action.mount(mountOptions);
+  const mount = await action.mount(mountOptions, binPath);
 
   if (mount.input.modes.length > 0) {
     core.info(`Cache modes used: ${mount.input.modes.join(', ')}.`);
@@ -105,11 +104,12 @@ async function mount() {
     core.info('All cache paths found and restored.');
   } else {
     const cacheMisses = mounts.filter(m => !m.cache_hit).map(m => m.mount_path);
+    const cacheMissMessage = `Some cache paths missing: ${cacheMisses.join(', ')}. Learn more about cache hits and misses: https://namespace.so/docs/architecture/storage/cache-volumes#cache-hits-and-misses`;
 
-    core.info(`Some cache paths missing: ${cacheMisses.join(', ')}`);
+    core.info(cacheMissMessage);
 
     if (core.getBooleanInput(action.Input_FailOnCacheMiss)) {
-      throw new Error(`Some cache paths missing: ${cacheMisses.join(', ')}`);
+      throw new Error(cacheMissMessage);
     }
   }
 

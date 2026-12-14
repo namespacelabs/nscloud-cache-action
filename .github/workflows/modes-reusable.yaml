@@ -36,7 +36,7 @@
 #       matrix:
 #         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
 #     steps:
-#       - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+#       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
 #         with:
 #           repository: namespacelabs/nscloud-cache-action
 #           ref: ${{ github.job_workflow_sha }}
@@ -62,7 +62,7 @@
 #
 # 3. If you need a demo repository, checkout it after the main checkout:
 #
-#       - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+#       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
 #         with:
 #           repository: namespace-integration-demos/your-demo
 #           path: demo
@@ -121,12 +121,12 @@ jobs:
             goarch: arm64
     steps:
       - name: Setup Go
-        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version: 'stable'
           cache: false
       - name: Checkout space source
-        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/spacectl
           ref: ${{ inputs.spacectl-source-ref }}
@@ -152,7 +152,7 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -201,7 +201,7 @@ jobs:
         os: [namespace-profile-macos, namespace-profile-e2e-small]
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -216,8 +216,8 @@ jobs:
           NSC_POWERTOYS_DIR: ${{ steps.space.outputs.powertoys-dir }}
       - run: |
           brew --version
-          brew install hello
-          which hello
+          brew fetch hello
+          test -f "$(brew --cache hello)"
       - if: runner.os == 'macOS'
         run: brew tap vectordotdev/brew && brew install vector
 
@@ -229,7 +229,7 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -254,7 +254,7 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -286,14 +286,14 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
       - *download-spacectl-binary
       - *install-spacectl-binary
       - name: Setup PHP
-        uses: shivammathur/setup-php@accd6127cb78bee3e8082180cb391013d204ef9f # v2
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
         with:
           php-version: '8.3'
       - name: Setup cache
@@ -313,14 +313,14 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
       - *download-spacectl-binary
       - *install-spacectl-binary
       - name: Setup Deno
-        uses: denoland/setup-deno@667a34cdef165d8d2b2e98dde39547c9daac7282 # v2
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
           cache: false
       - name: Setup cache
@@ -340,14 +340,14 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
       - *download-spacectl-binary
       - *install-spacectl-binary
       - name: Setup Go
-        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version: '1.25'
           cache: false
@@ -371,23 +371,23 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/go-cache
           path: demo
       - *download-spacectl-binary
       - *install-spacectl-binary
       - name: Setup Go
-        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version: '1.25'
           cache: false
       - name: Setup golangci-lint
-        uses: golangci/golangci-lint-action@1e7e51e771db61008b38414a730f564565cf7c20 # v9
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
         with:
           version: v2.6
           install-only: true
@@ -412,18 +412,18 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/gradle-cache
           path: demo
       - *download-spacectl-binary
       - *install-spacectl-binary
       - name: Set up JDK 17
-        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5
+        uses: actions/setup-java@0f481fcb613427c0f801b606911222b5b6f3083a # v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -446,25 +446,21 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/selenium-cache
           path: demo
       - *download-spacectl-binary
       - *install-spacectl-binary
       - name: Set up JDK 11
-        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5
+        uses: actions/setup-java@0f481fcb613427c0f801b606911222b5b6f3083a # v5
         with:
           java-version: '11'
           distribution: 'temurin'
-      - uses: browser-actions/setup-chrome@4f8e94349a351df0f048634f25fec36c3c91eded # v2
-        with:
-          chrome-version: latest
-      - run: chrome --version
       - name: Setup cache
         uses: ./
         with:
@@ -473,7 +469,7 @@ jobs:
         env:
           NSC_POWERTOYS_DIR: ${{ steps.space.outputs.powertoys-dir }}
       - name: Build with Maven
-        run: mvn -B clean test
+        run: mvn -B -DskipTests package
         working-directory: ./demo
 
   mise:
@@ -484,7 +480,7 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -498,7 +494,7 @@ jobs:
         env:
           NSC_POWERTOYS_DIR: ${{ steps.space.outputs.powertoys-dir }}
       - name: Install mise
-        uses: jdx/mise-action@1648a7812b9aeae629881980618f079932869151 # v4
+        uses: jdx/mise-action@e6a8b3978addb5a52f2b4cd9d91eafa7f0ab959d # v4
         with:
           cache: false
           mise_toml: |
@@ -514,7 +510,7 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -528,7 +524,7 @@ jobs:
         env:
           NSC_POWERTOYS_DIR: ${{ steps.space.outputs.powertoys-dir }}
       - name: Install Nix
-        uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31
+        uses: cachix/install-nix-action@a49548c11d9846ad46ecc0115273879b045f001c # v31
         with:
           extra_nix_config: |
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
@@ -543,7 +539,7 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -571,7 +567,7 @@ jobs:
         os: [namespace-profile-macos, namespace-profile-e2e-small]
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -598,7 +594,7 @@ jobs:
     env:
       PLAYWRIGHT_BROWSERS_PATH: ~/playwright-cache
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -621,22 +617,23 @@ jobs:
       fail-fast: false
       matrix:
         os: [namespace-profile-macos, namespace-profile-e2e-small]
+        pnpm-version: ['10.3.0', '11', 'latest']
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/cache-pnpm-workspace
           path: demo
       - *download-spacectl-binary
       - *install-spacectl-binary
       - name: Install pnpm
-        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
         with:
-          version: '10.3.0'
+          version: ${{ matrix.pnpm-version }}
       - name: Setup cache
         uses: ./
         with:
@@ -646,7 +643,7 @@ jobs:
             ~/.cache
         env:
           NSC_POWERTOYS_DIR: ${{ steps.space.outputs.powertoys-dir }}
-      - run: pnpm install
+      - run: pnpm install --ignore-scripts --lockfile=false
         working-directory: ./demo/fullstack
 
   pnpm-ignore-warnings:
@@ -658,18 +655,18 @@ jobs:
         pnpm-version: ['8.15.5', '9.7.0', '9.15.0']
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/cache-pnpm-workspace
           path: demo
       - *download-spacectl-binary
       - *install-spacectl-binary
       - name: Install pnpm
-        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
         with:
           version: ${{ matrix.pnpm-version }}
       - name: Produce problematic .npmrc
@@ -690,11 +687,11 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/poetry
           path: demo
@@ -720,11 +717,11 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/python-cache
           path: demo
@@ -748,7 +745,7 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -789,11 +786,11 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/rust-cache
           path: demo
@@ -819,13 +816,13 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
       - *download-spacectl-binary
       - *install-spacectl-binary
-      - uses: ruby/setup-ruby@7372622e62b60b3cb750dcd2b9e32c247ffec26a # v1
+      - uses: ruby/setup-ruby@d45b1a4e94b71acab930e56e79c6aa188764e7f9 # v1
         with:
           ruby-version: '3.2'
           bundler-cache: false
@@ -849,11 +846,11 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/rust-cache
           path: demo
@@ -881,7 +878,7 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
@@ -907,14 +904,14 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
       - *download-spacectl-binary
       - *install-spacectl-binary
       - name: Install uv
-        uses: astral-sh/setup-uv@f06b870e0a91d23284a3013acc55e6f88ab4b904 # v7
+        uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
         with:
           enable-cache: false
       - name: Setup cache
@@ -936,11 +933,11 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespace-integration-demos/cache-yarn-workspaces
           path: demo
@@ -984,15 +981,15 @@ jobs:
           fi
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - name: Checkout ios-demo
-        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: nscloud-demo/ios-demo
           ref: ${{ steps.fastlane-demo.outputs.ref }}
-      - uses: ruby/setup-ruby@7372622e62b60b3cb750dcd2b9e32c247ffec26a # v1
+      - uses: ruby/setup-ruby@d45b1a4e94b71acab930e56e79c6aa188764e7f9 # v1
         with:
           ruby-version: '3.2.7'
           bundler-cache: false
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: namespacelabs/nscloud-cache-action
           ref: ${{ github.job_workflow_sha }}

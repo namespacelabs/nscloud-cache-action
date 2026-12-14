@@ -1,42 +1,41 @@
 import {beforeEach, describe, expect, test, vi} from 'vitest';
 import * as action from './action';
 
-beforeEach(() => {
-  vi.clearAllMocks();
-});
-
 const exportVariable = vi.hoisted(() => vi.fn());
 const getMultilineInput = vi.hoisted(() => vi.fn());
 const spacectlExec = vi.hoisted(() => vi.fn());
 
-beforeEach(() => {
-  vi.mock('@actions/core', () => ({
-    exportVariable,
-    getMultilineInput
-  }));
-  vi.mock('@namespacelabs/actions-toolkit/spacectl', () => ({
-    exec: spacectlExec,
-    SpacectlExecError: class SpacectlExecError extends Error {
-      exitCode: number;
-      stdout: string;
-      stderr: string;
-      command: string;
-      constructor(
-        message: string,
-        exitCode: number,
-        stdout: string,
-        stderr: string,
-        command: string
-      ) {
-        super(message);
-        this.name = 'SpacectlExecError';
-        this.exitCode = exitCode;
-        this.stdout = stdout;
-        this.stderr = stderr;
-        this.command = command;
-      }
+vi.mock('@actions/core', () => ({
+  exportVariable,
+  getMultilineInput
+}));
+
+vi.mock('@namespacelabs/actions-toolkit/spacectl', () => ({
+  exec: spacectlExec,
+  SpacectlExecError: class SpacectlExecError extends Error {
+    exitCode: number;
+    stdout: string;
+    stderr: string;
+    command: string;
+    constructor(
+      message: string,
+      exitCode: number,
+      stdout: string,
+      stderr: string,
+      command: string
+    ) {
+      super(message);
+      this.name = 'SpacectlExecError';
+      this.exitCode = exitCode;
+      this.stdout = stdout;
+      this.stderr = stderr;
+      this.command = command;
     }
-  }));
+  }
+}));
+
+beforeEach(() => {
+  vi.clearAllMocks();
 });
 
 describe('parseMountInputs', async () => {
@@ -210,8 +209,14 @@ describe('mount', async () => {
 
     mockExecWithPayload(payload);
 
-    const result = await action.mount(action.parseMountInputs());
+    const result = await action.mount(
+      action.parseMountInputs(),
+      '/bin/spacectl'
+    );
     expect(result).toEqual(payload);
+    expect(spacectlExec).toHaveBeenCalledWith(expect.anything(), {
+      binPath: '/bin/spacectl'
+    });
   });
 
   test('parses response with add_envs', async () => {
@@ -228,7 +233,10 @@ describe('mount', async () => {
 
     mockExecWithPayload(payload);
 
-    const result = await action.mount(action.parseMountInputs());
+    const result = await action.mount(
+      action.parseMountInputs(),
+      '/bin/spacectl'
+    );
     expect(result.output.add_envs).toEqual({NODE_PATH: '/cache/node_modules'});
   });
 
@@ -252,7 +260,10 @@ describe('mount', async () => {
 
     mockExecWithPayload(payload);
 
-    const result = await action.mount(action.parseMountInputs());
+    const result = await action.mount(
+      action.parseMountInputs(),
+      '/bin/spacectl'
+    );
     expect(result.output.removed_paths).toEqual([
       '/etc/apt/apt.conf.d/docker-clean'
     ]);
@@ -271,7 +282,10 @@ describe('mount', async () => {
 
     mockExecWithPayload(payload);
 
-    const result = await action.mount(action.parseMountInputs());
+    const result = await action.mount(
+      action.parseMountInputs(),
+      '/bin/spacectl'
+    );
     expect(result.input.paths).toEqual(['/tmp/cache']);
   });
 
@@ -287,7 +301,10 @@ describe('mount', async () => {
 
     mockExecWithPayload(payload);
 
-    const result = await action.mount(action.parseMountInputs());
+    const result = await action.mount(
+      action.parseMountInputs(),
+      '/bin/spacectl'
+    );
     expect(result.output.mounts).toBeUndefined();
   });
 
@@ -323,7 +340,10 @@ describe('mount', async () => {
 
     mockExecWithPayload(payload);
 
-    const result = await action.mount(action.parseMountInputs());
+    const result = await action.mount(
+      action.parseMountInputs(),
+      '/bin/spacectl'
+    );
     expect(result.output.mounts).toHaveLength(3);
     expect(result.output.mounts[2].cache_hit).toBe(true);
   });
