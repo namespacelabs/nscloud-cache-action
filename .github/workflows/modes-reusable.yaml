@@ -966,10 +966,25 @@ jobs:
       matrix:
         spacectl-version: ${{ fromJson(needs.setup.outputs.spacectl-version) }}
     steps:
+      - name: Select ios-demo for installed Fastlane
+        id: fastlane-demo
+        env:
+          FASTLANE_SKIP_UPDATE_CHECK: '1'
+        run: |
+          version_output=$(fastlane --version)
+          printf '%s\n' "$version_output"
+          version=$(printf '%s\n' "$version_output" | sed -nE 's/^fastlane ([0-9]+\.[0-9]+\.[0-9]+)$/\1/p')
+          ref=6a6fde924f497faa830a1645024eacc97c693098
+          if [ "$version" = 2.243.0 ]; then
+            # Fastlane 2.243.0 requires SnapshotHelper 1.31.
+            ref=579f18f80a67740c1a378b29245d014e4a7aeed7
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - name: Checkout ios-demo
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v6
         with:
           repository: nscloud-demo/ios-demo
+          ref: ${{ steps.fastlane-demo.outputs.ref }}
       - uses: ruby/setup-ruby@d45b1a4e94b71acab930e56e79c6aa188764e7f9 # v1
         with:
           ruby-version: '3.2.7'
